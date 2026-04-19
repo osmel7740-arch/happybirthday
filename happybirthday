@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz 15 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: black;
+      color: white;
+      overflow-x: hidden;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    /* Fondo estrellas */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 80s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 5000px; }
+    }
+
+    .container {
+      position: relative;
+      top: 40%;
+      transform: translateY(-30%);
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 4em;
+      color: gold;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px gold; }
+      to { text-shadow: 0 0 30px gold; }
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .mensaje p {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s forwards;
+    }
+
+    .mensaje p:nth-child(1) { animation-delay: 1s; }
+    .mensaje p:nth-child(2) { animation-delay: 3s; }
+    .mensaje p:nth-child(3) { animation-delay: 5s; }
+    .mensaje p:nth-child(4) { animation-delay: 7s; }
+    .mensaje p:nth-child(5) { animation-delay: 9s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gallery {
+      margin-top: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s forwards;
+      animation-delay: 11s;
+    }
+
+    .gallery img {
+      width: 200px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px gold;
+      transition: 0.5s;
+      margin: 0 auto;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    .music {
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeUp 1s forwards;
+      animation-delay: 12s;
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 15px 25px;
+      border-radius: 30px;
+      border: none;
+      background: gold;
+      cursor: pointer;
+      font-size: 1em;
+      opacity: 0;
+      animation: fadeUp 1s forwards;
+      animation-delay: 13s;
+    }
+
+    .btn:hover {
+      background: #d4af37;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+  <h1>✨ Felices 15 años ✨</h1>
+  <h2>mi doñita bella</h2>
+
+  
+  <div class="mensaje">
+    <p>HOY COMIENZA UNA ETAPA MAGICA EN TU VIDA 💖</p>
+     <p>15 años llenos de sueños, risas y momentos inolvidables ✨</p>
+     <p>Que nunca dejes de brillar y ser quien eres🌟</p>
+    <p>Eres una persona increíble y muy especial para mí</p>
+    <p><strong>Te quiero muchísimo mi doñita, Att: tu primo Osmel💕</strong></p>
+  </div>
+
+  <div class="gallery">
+    <img src="IMG-20260418-WA0164.jpg" alt="Foto 1">
+    <img src="IMG-20260418-WA0169.jpg" alt="Foto 2">
+    <img src="IMG_20240601_150208.jpg" alt="Foto 3">
+  </div>
+
+  <div class="music">
+    <audio controls autoplay loop>
+      <source src="cancion2.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <button class="btn" onclick="compartir()">Compartir 💌</button>
+</div>
+
+<script>
+  function compartir() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Feliz 15',
+        text: 'Mira este mensaje especial 💖',
+        url: window.location.href
+      });
+    } else {
+      alert('Comparte este link manualmente 💌');
+    }
+  }
+</script>
+
+</body>
+</html>
